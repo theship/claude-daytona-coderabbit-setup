@@ -1,4 +1,4 @@
-# Career Jobs App — Dev Quickstart
+# Claude Code + Daytona + CodeRabbit Template — Dev Quickstart
 
 For full details see **[`./docs/dev-overview.md`](./docs/dev-overview.md)**. This README is the **short, practical guide** for the hybrid Cursor + Daytona + Claude Code workflow you'll use day‑to‑day.
 
@@ -8,8 +8,8 @@ For full details see **[`./docs/dev-overview.md`](./docs/dev-overview.md)**. Thi
 
 ### 1) Local setup
 ```bash
-git clone git@github.com:theship/career-jobs-app.git
-cd career-jobs-app
+git clone <your-repo-url>
+cd <your-repo-name>
 cp .env.example .env    # add DAYTONA_API_KEY and GH_PAT
 # optional (only if you haven't yet): daytona login --api-key "$DAYTONA_API_KEY"
 make setup              # installs daytona, jq, gh, shellcheck, node/pnpm (macOS: via Brewfile)
@@ -41,7 +41,7 @@ Now you're ready for daily dev.
 
 Open the project in **Cursor IDE**:
 ```text
-~/career-jobs-app/         ← Open this folder in Cursor
+~/<your-repo-name>/         ← Open this folder in Cursor
 │   src/…
 │   scripts/…
 │   .daytona.yml

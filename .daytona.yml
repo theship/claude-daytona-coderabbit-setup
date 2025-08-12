@@ -1,5 +1,5 @@
 # Daytona reads this automatically if it's at repo root
-image: ghcr.io/theship/career-jobs-app:dev   # built once by CI & cached
+image: ghcr.io/<org>/<repo>:dev   # built once by CI & cached
 limits:
   cpu: 1
   memory: 2Gi

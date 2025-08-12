@@ -1,7 +1,7 @@
 ## Development Context & Workflow
 
 ### Architecture
-This is a **Career Jobs App** using a hybrid development approach:
+This is a **Claude Code + Daytona + CodeRabbit template** using a hybrid development approach:
 - **Cursor IDE (local)**: Code exploration, git management, Claude Code integration
 - **Daytona sandbox (remote)**: Secure development environment with Claude Code CLI
 - **GitHub**: Version control and CI/CD

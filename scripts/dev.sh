@@ -17,7 +17,7 @@ if ! daytona sandbox list --limit 1 &>/dev/null; then
 fi
 
 LABEL_KEY="project"
-LABEL_VAL="career-jobs-app"
+LABEL_VAL="claude-daytona-template"
 
 get_id () {
   local want_state="$1"  # started|stopped

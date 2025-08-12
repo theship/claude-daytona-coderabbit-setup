@@ -49,8 +49,8 @@
 
 ### A. Prerequisites (run once per laptop)
 ```bash
-git clone git@github.com:theship/career-jobs-app.git
-cd career-jobs-app
+git clone <your-repo-url>
+cd <your-repo-name>
 
 cp .env.example .env          # add DAYTONA_API_KEY and GH_PAT
 brew install daytonaio/cli/daytona
@@ -62,7 +62,7 @@ daytona login --api-key "$DAYTONA_API_KEY"
 
 ### B. GitHub repo & PAT
 Create a **fine-grained PAT** on your account (or a machine user):
-- **Repository access:** only `theship/career-jobs-app`
+- **Repository access:** only `<org>/<repo>`
 - **Permissions:** `Contents: Read/Write`, `Workflows: Read/Write`
 - Add to `.env`: `GH_PAT=ghp_xxx`
 
@@ -88,7 +88,7 @@ These live in the repo:
 **`.daytona.yml` (project defaults & cost controls)**
 ```yaml
 class: small
-labels: { project: career-jobs-app }
+labels: { project: <your-repo-name> }
 autoStopMinutes: 45
 autoArchiveMinutes: 60
 env:
@@ -158,12 +158,12 @@ jobs:
 ### First run (per machine)
 ```bash
 # Local setup
-git clone git@github.com:theship/career-jobs-app.git
-cd career-jobs-app
+git clone <your-repo-url>
+cd <your-repo-name>
 cp .env.example .env          # add DAYTONA_API_KEY, GH_PAT, ANTHROPIC_API_KEY
 
 # How environment variables flow:
-# 1. You store keys locally in ~/career-jobs-app/.env:
+# 1. You store keys locally in ~/<your-repo-name>/.env:
 #    DAYTONA_API_KEY=dkp_your_key_here
 #    GH_PAT=ghp_your_token_here  
 #    ANTHROPIC_API_KEY=sk-ant-your_key_here
@@ -193,7 +193,7 @@ sh /tmp/claude-install.sh
 
 #### 1) Code exploration with Cursor IDE (local)
 ```text
-~/career-jobs-app/         ← Open this in Cursor IDE
+~/<your-repo-name>/         ← Open this in Cursor IDE
 │   src/…
 │   scripts/…
 │   .daytona.yml
@@ -275,7 +275,7 @@ pnpm run dev     # run development server
 
 ## 6) Cost discipline (detailed)
 
-- **One sandbox at a time** per project. Our script reuses any `state=stopped` sandbox with label `project=career-jobs-app`.
+- **One sandbox at a time** per project. Our script reuses any `state=stopped` sandbox with label `project=<your-repo-name>`.
 - **Small class** unless proven otherwise; upgrade only if CI shows a need.
 - **Short sessions:** use `make stop`. Rely on `autoStopMinutes: 45` and `autoArchiveMinutes: 60` for safety.
 - **Prebuild dev image** so cold-starts don’t spend time installing deps (see CI snippet below).
@@ -303,7 +303,7 @@ jobs:
           docker build -t "$IMAGE" -f Dockerfile.dev .
           docker push "$IMAGE"
 ```
-Then in `.daytona.yml`: `image: ghcr.io/theship/career-jobs-app:dev`.
+Then in `.daytona.yml`: `image: ghcr.io/<org>/<repo>:dev`.
 
 ### Prune command (Makefile)
 
@@ -374,7 +374,7 @@ We already have **`.github/workflows/build-dev-image.yml`** in this repo. It bui
    - Keep it private and wire registry credentials for Daytona (extra setup; TBD).
 3) **Point Daytona at the image** by adding to `.daytona.yml`:
    ```yaml
-   image: ghcr.io/theship/career-jobs-app:dev
+   image: ghcr.io/<org>/<repo>:dev
    ```
    (Everything else in `.daytona.yml` stays the same.)
 
